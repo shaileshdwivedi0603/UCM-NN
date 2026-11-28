@@ -15,5 +15,6 @@ University of Central Missouri, Fall 2026
 | [Home-Assignment-3](Home-Assignment-3/) | CNN short answers (output size, architectures, transfer learning), convolution from scratch, frozen vs fine-tuned MobileNetV2 |
 | [Home-Assignment-4](Home-Assignment-4/) | Seq2Seq, attention and Transformer short answers, NLP preprocessing, scaled dot-product attention, self-attention calculation |
 | [Home-Assignment-5](Home-Assignment-5/) | Short answers: GPT, BERT, ViT, transfer learning, autoencoders, GANs, few/zero-shot learning and CLIP, bias and fairness in AI |
+| [Project-CNN-RNN](Project-CNN-RNN/) | **Project:** CNN on Fashion-MNIST (baseline vs dropout) and SimpleRNN/LSTM/GRU on IMDB, with notebook and written report |
 
 Each folder has its own README explaining the work, the results and how to run the code.
