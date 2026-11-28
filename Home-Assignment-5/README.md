@@ -127,32 +127,47 @@ No training on the new classes is needed. To add a class, you just write another
 
 ## 8. Bias and Discrimination in AI
 
-**(a) An example of AI discrimination**
+**(a) An example of AI discrimination from Chapter 12**
 
-**Amazon's AI recruiting tool:** Amazon built a model to rate job applicants' résumés, trained on the résumés submitted to the company over about 10 years. Most of those came from men, because the tech industry is male-dominated. The model learned to **penalise résumés that included the word "women's"**, as in "women's chess club captain", and to downgrade graduates of all-women's colleges. Amazon tried to fix it, but couldn't guarantee the model wouldn't find other ways to discriminate, and the project was scrapped in 2018.
+**Criminal sentencing (COMPAS):** COMPAS is a risk-assessment algorithm used in US courts to predict how likely a defendant is to commit another crime. Judges can use the score in bail and sentencing decisions. ProPublica's investigation, shown in the lecture, compared two people arrested for petty theft:
+- **Vernon Prater**, a white man with a serious record (2 armed robberies and 1 attempted armed robbery), was rated **low risk (3)**. He later committed a grand theft.
+- **Brisha Borden**, a Black woman whose record was 4 juvenile misdemeanours, was rated **high risk (8)** after she and a friend took a kid's bike and scooter that were sitting outside. She **did not re-offend**.
 
-Another well-known example is the **COMPAS** system, used in US courts to predict whether a defendant would commit another crime. A 2016 ProPublica investigation found that Black defendants who did *not* re-offend were almost twice as likely as white defendants to be wrongly labeled high risk (false positives), while white defendants were more often wrongly labeled low risk.
+This wasn't a one-off. Across thousands of cases, ProPublica found that Black defendants who didn't re-offend were almost twice as likely as white defendants to be wrongly labeled high risk, while white defendants were more often wrongly labeled low risk. When a tool like this influences how long someone spends in jail, those errors cause real harm.
+
+Chapter 12 has another clear example: **Amazon's recruiting algorithm**, which learned to systematically downgrade women's CVs for technical jobs like software developer. It had been trained on the company's past hiring, which was mostly men, so it penalised résumés that mentioned things like "women's chess club", and Amazon scrapped it in 2018.
 
 **(b) How biased training data leads to unfair predictions**
 
-A model learns whatever patterns are in its training data, including unfair ones, and it has no idea which patterns are unfair. Some ways this happens:
-- **Historical bias:** if the data records past human decisions that were biased (who got hired, who got loans, who got arrested), the model learns to repeat those decisions and presents them as objective. That's what happened in the Amazon case.
-- **Under-representation:** if a group has few examples in the training set, the model is less accurate for them. Commercial face-analysis systems had much higher error rates for darker-skinned women than for lighter-skinned men, because their training sets were mostly lighter-skinned faces (the "Gender Shades" study).
-- **Proxy variables:** even if sensitive attributes like race or gender are removed, other features that are correlated with them, like zip code, name or the college attended, can stand in for them, so the model still discriminates indirectly.
+A model learns whatever patterns are in its training data, including unfair ones, and it has no way of knowing which patterns are unfair. It treats them as facts to repeat. The lecture's **image-tagging example** (Zhao et al., 2017) shows this directly. In the training images, people cooking in kitchens were mostly women, so the model learned "kitchen → woman" and started labeling **men in kitchens as women**. The model didn't just copy the bias; it **amplified** it, making the association stronger than it was in the data. The same thing happens in **language translation**: Turkish has a gender-neutral pronoun ("o"), but the translation model turned "o bir doktor" into "**he** is a doctor" and "o bir hemşire" into "**she** is a nurse", because that's how the words most often appeared together in its training text.
 
-Because the model is then used at scale, often in automated decisions, these biases get repeated across thousands of people and can be harder to notice and challenge than a single biased human.
+Some of the ways this happens:
+- **Historical bias:** if the data records past human decisions that were biased, like who got hired or arrested, the model learns to repeat them, as in the Amazon and COMPAS cases.
+- **Under-representation:** if a group has few examples, the model works worse for them. In the lecture's examples, face recognition mixed up Asian employees while getting everyone else right, and a Nikon camera kept asking "Did someone blink?" when photographing Asian faces.
+- **Proxy features:** even if race or gender are removed, other features like zip code, name or school can stand in for them, so the model still discriminates indirectly.
+
+Because these models make decisions at a huge scale, and people tend to trust a computer's output as objective, the unfair patterns get repeated across thousands of people and can be harder to notice and challenge than a single biased person.
 
 ## 9. Fairness, Accountability, and Transparency (FAT)
 
 **(a) Definitions**
 
-- **Fairness:** the model's decisions shouldn't systematically disadvantage people based on sensitive attributes like race, gender, age or religion. It can be measured in different ways, for example **demographic parity** (equal rates of positive outcomes across groups) or **equalized odds** (equal true-positive and false-positive rates across groups). These definitions can conflict, so the right one depends on the situation.
-- **Accountability:** there are clear people or organisations **responsible** for an AI system's decisions and their consequences. It should be possible to audit the system, there are ways for affected people to appeal or get decisions corrected, and "the algorithm decided" is never accepted as an excuse.
-- **Transparency:** people can understand **how the system works and why it made a particular decision**. That includes being open about what data it was trained on, what it's intended for, and its limitations, and using explainability methods (like SHAP, LIME or saliency maps) so that deep learning models aren't complete "black boxes".
+- **Fairness:** the algorithm should **treat people fairly**. Its decisions shouldn't systematically disadvantage people because of protected attributes like race, gender, age or religion. The lecture gives two ways to define this mathematically:
+  - **Group fairness:** the proportion of a protected group that gets a positive outcome, such as being approved or hired, should match the proportion in the population as a whole.
+  - **Individual fairness:** similar individuals should be treated similarly.
+- **Accountability:** setting up the same kind of **oversight for algorithmic decision-makers that already exists for human decision-makers**, like policymakers and courts. That means deciding **who is responsible** when a model behaves badly:
+  - the **developers**, who should design the system to follow pre-defined rules that can be checked ("procedural regularity")
+  - the **data providers**
+  - the **regulators**, who set the scope of oversight, for example requiring companies to describe and explain model failures
+
+  "The algorithm decided" shouldn't be accepted as an excuse.
+- **Transparency:** **clearly communicating an algorithm's capabilities and limitations**. Deep learning models are often opaque and hard for people to understand, so users can't answer questions like "Why did you do that?", "When do you fail?", "When can I trust you?" or "How do I correct an error?" Transparency means being open about how the model works, what data it was trained on and where it fails, and using explainable AI techniques so its decisions can be understood and questioned. The lecture also points out a tradeoff: deep learning gives the highest accuracy but the lowest explainability, compared with models like decision trees.
 
 **(b) Two approaches to reducing bias**
 
-1. **Fixing the data (pre-processing):** Before training, check the dataset for imbalance and historical bias. Then rebalance it, by collecting more data for under-represented groups, oversampling them, or **reweighting** examples so each group has a fair influence on training. Remove or transform features that act as proxies for sensitive attributes. Documenting the dataset ("datasheets for datasets") helps others spot problems too.
-2. **Fairness during and after training (in-processing and post-processing):** During training, add a **fairness constraint or penalty** to the loss function, so the model is penalised when, for example, its error rates differ between groups. **Adversarial debiasing** is another option: a second network tries to predict the sensitive attribute from the model's output, and the main model is trained to stop it from succeeding. After training, decision thresholds can be adjusted separately for each group to equalise error rates.
+The lecture describes fairness methods at three stages of the pipeline. Here are two of them:
 
-Both should be combined with **auditing**: measuring the model's accuracy and error rates separately for each group, both before and after deployment, and having humans review high-stakes decisions.
+1. **Pre-processing (modifying the training data):** fix the data before the model ever sees it. For example, **reweighing** gives different weights to training examples, so under-represented groups count as much as everyone else and historical imbalances are corrected. Other options are collecting more data for groups that are missing or under-represented, or editing feature values and labels to remove patterns linked to protected attributes. In the "men in kitchens" example, balancing the number of men and women in cooking images would stop the model from learning "kitchen → woman".
+2. **Optimization at training time (changing the algorithm or features):** change how the model learns. One way is to **add a regularization term to the objective function that penalises unfairness**, for example a penalty that grows when the model's positive rate or error rate differs between groups. The model then has to balance accuracy against fairness (IBM's toolkit calls this the "Prejudice Remover"). **Adversarial debiasing** works similarly: a second network tries to guess the protected attribute from the model's predictions, and the main model is trained so that it can't. Another option is to **remove features that reflect bias**, like gender or race, though proxy features may also need to be handled.
+
+The third stage is **post-processing the predictions**. A useful check here is the **counterfactual test**: change a single feature, such as gender, keep everything else the same, and see whether the prediction changes. If it does, the model is using that attribute unfairly, and its outputs can be adjusted, for example with group-specific thresholds (equalized odds post-processing). Toolkits like **IBM's AI Fairness 360** provide 70+ fairness metrics and 10+ bias-mitigation algorithms covering all three stages.
