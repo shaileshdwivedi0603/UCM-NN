@@ -1,4 +1,4 @@
-# CS5720 Neural Networks and Deep Learning - Home Assignment 5
+# CS5720 Neural Networks and Deep Learning - Home Assignment 5: Short Answer Questions
 
 University of Central Missouri, Fall 2026
 
