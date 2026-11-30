@@ -1,2 +1,5 @@
 .venv/
 __pycache__/
+
+# Office lock/temp files (created while a .docx/.pptx is open)
+~$*
