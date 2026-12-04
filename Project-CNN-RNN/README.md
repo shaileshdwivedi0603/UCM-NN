@@ -15,6 +15,8 @@ In this project I apply a **CNN** to image classification (Fashion-MNIST) and **
 | [`CNN_RNN_Project.ipynb`](CNN_RNN_Project.ipynb) | **The notebook**, with both tasks: data loading and exploration, preprocessing, models, training, evaluation, experiments, learning curves, confusion matrices, analysis questions and a summary. It has already been run, so all outputs are visible. |
 | [`CNN_RNN_Project.py`](CNN_RNN_Project.py) | The same code as a plain Python script (exported from the notebook), for running or reading without Jupyter |
 | [`REPORT.md`](REPORT.md) · [PDF](CNN_RNN_Project_Report.pdf) | **The written report**, with all 8 required sections (Introduction to Conclusion) |
+| [`RUN_GUIDE.md`](RUN_GUIDE.md) · [PDF](CNN_RNN_Run_Guide.pdf) | **How to rerun the code** step by step, what each step produces, results of a tested clean rerun, and troubleshooting |
+| [`check_results.py`](check_results.py) | Compares a rerun's results with the numbers in the report |
 | `outputs/` | All figures, plus `results.json` with every number from the run |
 | `requirements.txt` | Python packages needed, at the versions I used |
 
@@ -51,6 +53,8 @@ In this project I apply a **CNN** to image classification (Fashion-MNIST) and **
 
 ## How to run
 
+The full step-by-step instructions are in **[RUN_GUIDE.md](RUN_GUIDE.md)**: requirements, setup on Windows and macOS/Linux, three ways to run, what each step produces, how to check a rerun against the report, and troubleshooting. A short version follows.
+
 I used Python 3.12 and TensorFlow 2.21 on Windows (CPU only).
 
 ```
@@ -61,7 +65,7 @@ pip install -r requirements.txt
 jupyter notebook CNN_RNN_Project.ipynb
 ```
 
-Then run all cells. Both datasets are downloaded automatically by Keras. A full run took **about 18 minutes** on my laptop CPU: about 12 minutes for the two CNNs and 6 for the three RNNs. To run it without opening Jupyter:
+Then run all cells. Both datasets are downloaded automatically by Keras. A full run takes **about 18-20 minutes** on my laptop CPU. To run it without opening Jupyter:
 
 ```
 jupyter nbconvert --to notebook --execute CNN_RNN_Project.ipynb --inplace --ExecutePreprocessor.timeout=-1
@@ -74,4 +78,4 @@ set MPLBACKEND=Agg
 python CNN_RNN_Project.py
 ```
 
-Results will vary slightly between runs and computers, because training on a CPU isn't perfectly deterministic.
+Then run `python check_results.py` to compare the new results with the report. They will vary slightly between runs and computers, because training on a CPU isn't perfectly deterministic. A tested clean rerun reached the same conclusions (see section 6 of the run guide).
