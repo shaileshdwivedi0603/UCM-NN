@@ -261,3 +261,55 @@ Both tasks show the same two lessons. First, **the architecture has to match how
 - **Task B:** on IMDB, a **SimpleRNN** reached only **76.8%** and trained unstably, as expected from vanishing and exploding gradients over 200-word sequences. Swapping in an **LSTM**, the only change, gave the best and most stable model (**86.3%** accuracy, F1 0.860). The **GRU** reached the highest validation accuracy of all (87.4% at epoch 4), but ended on a worse epoch (81.5% test accuracy), which shows how much a fixed epoch count can hurt and why early stopping matters.
 
 **What I learned:** CNNs work well on images because local filters, weight sharing and pooling match the spatial structure of the data, and the learned filters can be visualised and understood. RNNs suit sequences because their hidden state carries context forward, but a basic RNN can't hold information over long sequences. The gates in an LSTM or GRU are what make long-range dependencies learnable in practice. Most importantly, a good result has to be backed up by evidence: learning curves, class-level metrics, confusion matrices and controlled one-variable experiments are what show *why* a model works or fails, not just its accuracy.
+
+---
+
+## Appendix: Required Results and Evidence
+
+Every item that section 5 of the project description requires, and where to find it. The figures are also in the `outputs/` folder of the code package, and the notebook shows them all with their outputs.
+
+| Required evidence | In this report | Figure / file |
+|---|---|---|
+| CNN training and validation accuracy curve | §6.1 (both models, left panel), A.1 | `cnn_curves_baseline.png`, `cnn_curves_dropout.png`, `cnn_curves_comparison.png` |
+| CNN training and validation loss curve | §6.1 (both models, right panel), A.1 | same files (right panel) |
+| CNN confusion matrix | §6.1 (with dropout), A.2 (baseline) | `cnn_confusion_dropout.png`, `cnn_confusion_baseline.png` |
+| CNN original-versus-modified experiment comparison | §6.1 comparison table, per-class F1 table, top confusions; §7 | `cnn_curves_comparison.png`, `results.json` |
+| RNN training and validation accuracy curve | §6.2 (all three variants, left panel), A.1 | `rnn_curves_simplernn.png`, `rnn_curves_lstm.png`, `rnn_curves_gru.png`, `rnn_curves_comparison.png` |
+| RNN training and validation loss curve | §6.2 (all three variants, right panel), A.1 | same files (right panel) |
+| RNN confusion matrix or class-level evaluation | §6.2 confusion-matrix table (all three) and LSTM matrix, A.2 (SimpleRNN); classification reports in the notebook | `rnn_confusion_best.png`, `rnn_confusion_simplernn.png` |
+| RNN architecture or hyperparameter experiment comparison | §6.2 comparison table and metrics chart; §7 | `rnn_metrics_comparison.png`, `results.json` |
+| Concise table of the best result from each component | §6.3 | `results.json` (`summary`) |
+
+### A.1 Individual learning curves
+
+Solid lines are training and dashed lines are validation, with accuracy on the left and loss on the right.
+
+**Task A: baseline CNN**
+
+![Baseline CNN curves](outputs/cnn_curves_baseline.png)
+
+**Task A: CNN + Dropout**
+
+![CNN + Dropout curves](outputs/cnn_curves_dropout.png)
+
+**Task B: SimpleRNN (initial model)**
+
+![SimpleRNN curves](outputs/rnn_curves_simplernn.png)
+
+**Task B: LSTM**
+
+![LSTM curves](outputs/rnn_curves_lstm.png)
+
+**Task B: GRU**
+
+![GRU curves](outputs/rnn_curves_gru.png)
+
+### A.2 Additional confusion matrices
+
+**Task A: baseline CNN** (compare with the dropout model in §6.1)
+
+![Baseline CNN confusion matrix](outputs/cnn_confusion_baseline.png)
+
+**Task B: SimpleRNN** (compare with the LSTM in §6.2)
+
+![SimpleRNN confusion matrix](outputs/rnn_confusion_simplernn.png)

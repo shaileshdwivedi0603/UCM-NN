@@ -13,9 +13,10 @@ In this project I apply a **CNN** to image classification (Fashion-MNIST) and **
 | File | What it contains |
 |---|---|
 | [`CNN_RNN_Project.ipynb`](CNN_RNN_Project.ipynb) | **The notebook**, with both tasks: data loading and exploration, preprocessing, models, training, evaluation, experiments, learning curves, confusion matrices, analysis questions and a summary. It has already been run, so all outputs are visible. |
-| [`REPORT.md`](REPORT.md) | **The written report**, with all 8 required sections (Introduction to Conclusion) |
+| [`CNN_RNN_Project.py`](CNN_RNN_Project.py) | The same code as a plain Python script (exported from the notebook), for running or reading without Jupyter |
+| [`REPORT.md`](REPORT.md) · [PDF](CNN_RNN_Project_Report.pdf) | **The written report**, with all 8 required sections (Introduction to Conclusion) |
 | `outputs/` | All figures, plus `results.json` with every number from the run |
-| `requirements.txt` | Python packages needed |
+| `requirements.txt` | Python packages needed, at the versions I used |
 
 ## Best results
 
@@ -64,6 +65,13 @@ Then run all cells. Both datasets are downloaded automatically by Keras. A full 
 
 ```
 jupyter nbconvert --to notebook --execute CNN_RNN_Project.ipynb --inplace --ExecutePreprocessor.timeout=-1
+```
+
+Or run the plain script. Setting `MPLBACKEND=Agg` saves the figures to `outputs/` without opening a window for each one:
+
+```
+set MPLBACKEND=Agg
+python CNN_RNN_Project.py
 ```
 
 Results will vary slightly between runs and computers, because training on a CPU isn't perfectly deterministic.
