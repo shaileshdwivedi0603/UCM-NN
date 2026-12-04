@@ -13,10 +13,13 @@ I built two small deep-learning models, an **LSTM** and a **Transformer**, to cl
 | File | What it contains |
 |---|---|
 | [`LSTM_vs_Transformer_Spam.ipynb`](LSTM_vs_Transformer_Spam.ipynb) | **The notebook**: data loading and preparation, the LSTM model, the Transformer model, training, evaluation metrics, confusion matrices, accuracy and loss plots, the experiment, the final comparison and answers. It has already been run, so all outputs are visible. |
-| [`REPORT.md`](REPORT.md) | **The project report**: Introduction, Dataset & Preprocessing, Models, Results, Conclusion |
+| [`LSTM_vs_Transformer_Spam.py`](LSTM_vs_Transformer_Spam.py) | The same code as a plain Python script (exported from the notebook), for running or reading without Jupyter |
+| [`REPORT.md`](REPORT.md) · [PDF](LSTM_Transformer_Project_Report.pdf) | **The project report**: Introduction, Dataset & Preprocessing, Models, Results, Conclusion, plus an appendix that maps every task and deliverable to where it is answered |
+| [`RUN_GUIDE.md`](RUN_GUIDE.md) · [PDF](LSTM_Transformer_Run_Guide.pdf) | **How to rerun the code** step by step, what each step produces, results of a tested clean rerun, and troubleshooting |
+| [`check_results.py`](check_results.py) | Compares a rerun's results with the numbers in the report |
 | `data/sms_spam.tsv` | The SMS Spam Collection dataset (5,574 messages) |
 | `outputs/` | All figures, plus `results.json` with every number from the run |
-| `requirements.txt` | Python packages needed |
+| `requirements.txt` | Python packages needed, at the versions I used |
 
 ## Results (test set: 776 messages, 98 of them spam)
 
@@ -45,6 +48,8 @@ I built two small deep-learning models, an **LSTM** and a **Transformer**, to cl
 
 ## How to run
 
+The full step-by-step instructions are in **[RUN_GUIDE.md](RUN_GUIDE.md)**: requirements, setup on Windows and macOS/Linux, three ways to run, what each step produces, how to check a rerun against the report, and troubleshooting. A short version follows. On Windows, keep the project folder path to 71 characters or fewer (for example `C:\NN\LSTM_Transformer_Project`), or `pip install` fails on a very long TensorFlow file path.
+
 I used Python 3.12 and TensorFlow 2.21 on Windows (CPU only).
 
 ```
@@ -55,12 +60,12 @@ pip install -r requirements.txt
 jupyter notebook LSTM_vs_Transformer_Spam.ipynb
 ```
 
-Then run all cells. The dataset is included, so nothing needs to be downloaded. A full run, with 10 models trained in total, took **under 5 minutes** on my laptop CPU. To run it without opening Jupyter:
+Then run all cells. The dataset is included, so nothing needs to be downloaded. A full run, with 10 models trained in total, takes **about 5-6 minutes** on my laptop CPU. To run it without opening Jupyter:
 
 ```
 jupyter nbconvert --to notebook --execute LSTM_vs_Transformer_Spam.ipynb --inplace --ExecutePreprocessor.timeout=-1
 ```
 
-Results will vary slightly between runs, because training on a CPU isn't perfectly deterministic.
+Then run `python check_results.py` to compare the new results with the report. A tested clean rerun reproduced both main models exactly; one experiment run (LSTM + class weights) came out slightly differently, because training on a CPU isn't perfectly deterministic (see section 6 of the run guide).
 
 **Dataset source:** SMS Spam Collection, T. A. Almeida and J. M. Gómez Hidalgo, UCI Machine Learning Repository. The copy in `data/` came from a public mirror (`justmarkham/pycon-2016-tutorial`), because UCI's site had an expired security certificate at the time. Its counts are identical to the original.

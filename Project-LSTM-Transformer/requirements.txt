@@ -1,6 +1,6 @@
-tensorflow
-numpy
-matplotlib
-scikit-learn
-jupyter
-nbconvert
+tensorflow==2.21.0
+numpy==2.5.5
+matplotlib==3.11.2
+scikit-learn==1.9.1
+jupyter==1.1.1
+nbconvert==7.17.2

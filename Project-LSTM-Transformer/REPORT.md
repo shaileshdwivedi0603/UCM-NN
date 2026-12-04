@@ -193,3 +193,154 @@ The advantage is **small**, though, and I wouldn't oversell it. The LSTM was mor
 - Preprocessing decisions matter as much as the model: removing duplicates, splitting before building the vocabulary, and masking the padding.
 - With imbalanced data, precision, recall and F1 tell you much more than accuracy.
 - With a test set this small, repeating the experiment with different seeds is needed before trusting a small difference between models.
+---
+
+## Appendix: Project Tasks and Deliverables Checklist
+
+This appendix maps every task and deliverable in the project description to where it is answered, in this report and in the notebook (`LSTM_vs_Transformer_Spam.ipynb`). It also shows the outputs that the tasks ask for and the main report only summarises: example messages, the model summaries, and the training and validation numbers for every epoch.
+
+### A.1 Project tasks (section 4 of the project description)
+
+| Task | Requirement | In this report | In the notebook |
+|---|---|---|---|
+| **Task 1** | Load the SMS dataset | §2, A.3 | 1.1 |
+| | Display example messages and labels | A.3 | 1.2 |
+| | Show ham and spam counts | §2 table and chart, A.3 | 1.3 |
+| | Convert labels to numbers (ham = 0, spam = 1) | §2 table | 1.4 |
+| | Tokenize and convert to integer sequences | §2 Tokenization, step 1-3 | 1.6 |
+| | Pad or truncate to the same length | §2 Tokenization, step 4 | 1.7 |
+| | Split into training, validation and test sets | §2 Data split | 1.5 |
+| | *Output:* examples, class counts, vocabulary size, maximum sequence length, data shapes | A.3 | 1.2-1.7 |
+| **Task 2** | Embedding → LSTM → Dropout → Dense (sigmoid) | §3 LSTM | Task 2 |
+| | One LSTM layer with 32 or 64 units | 64 units, §3 | Task 2 |
+| | Dropout to reduce overfitting | Dropout(0.5), §3 | Task 2 |
+| | One sigmoid output neuron | §3 | Task 2 |
+| | Train for 5-10 epochs | 10 epochs, §3 | shared training code |
+| | *Output:* model summary | A.4 | Task 2 |
+| | *Output:* training and validation accuracy/loss | §4.3, A.5 | Task 2 |
+| | *Output:* test results | §4.1, §4.2 | Task 2 |
+| **Task 3** | Embedding + positional encoding → multi-head attention → feed-forward → pooling → Dense (sigmoid) | §3 Transformer | Task 3 |
+| | One Transformer encoder block | §3 | Task 3 |
+| | 2 attention heads | §3 | Task 3 |
+| | Embedding dimension 32 or 64 | 64, §3 | Task 3 |
+| | One sigmoid output neuron | §3 | Task 3 |
+| | Same training and validation data as the LSTM | §2 Data split, §3 | shared training code |
+| | *Output:* model summary | A.4 | Task 3 |
+| | *Output:* training and validation accuracy/loss | §4.3, A.5 | Task 3 |
+| | *Output:* test results | §4.1, §4.2 | Task 3 |
+| **Task 4** | Test accuracy, precision, recall, F1 for both models | §4.1 | Task 4 |
+| | Confusion matrix for both models | §4.2 | Task 2, Task 3 |
+| | Training and validation accuracy plot | §4.3, A.5 | Task 2, 3, 4 |
+| | Training and validation loss plot | §4.3, A.5 | Task 2, 3, 4 |
+| | Comparison table, with training time | §4.1 | Task 4, section 7 |
+| | Answers to the 6 questions | §4.7 | section 7 |
+
+### A.2 Required deliverables (section 5 of the project description)
+
+| Deliverable | Where |
+|---|---|
+| **A. Notebook:** dataset loading and preparation | notebook Task 1 |
+| **A.** LSTM model | notebook Task 2 (`build_lstm`) |
+| **A.** Transformer model | notebook Task 3 (`PositionalEncoding`, `TransformerEncoderBlock`, `build_transformer`) |
+| **A.** Training code | notebook "Shared training and evaluation code" (`train_model`, `evaluate`) |
+| **A.** Evaluation metrics and confusion matrices | notebook Tasks 2-4; `lstm_confusion.png`, `transformer_confusion.png` |
+| **A.** Accuracy and loss plots | `lstm_curves.png`, `transformer_curves.png`, `comparison_curves.png` |
+| **A.** One easy experiment | notebook section 5: class weighting (report §4.4) |
+| **A.** Final comparison | notebook section 7 (report §4.1 and §4.7) |
+| **B. Report:** 1. Introduction | §1 |
+| **B.** 2. Dataset and preprocessing | §2 |
+| **B.** 3. Models | §3 |
+| **B.** 4. Results | §4 |
+| **B.** 5. Conclusion | §5 |
+
+### A.3 Task 1 outputs
+
+**Example messages** (the first four of each class in the dataset):
+
+| Label | Message |
+|---|---|
+| ham | Go until jurong point, crazy.. Available only in bugis n great world la e buffet... Cine there… |
+| ham | Ok lar... Joking wif u oni... |
+| ham | U dun say so early hor... U c already then say... |
+| ham | Nah I don't think he goes to usf, he lives around here though |
+| spam | Free entry in 2 a wkly comp to win FA Cup final tkts 21st May 2005. Text FA to 87121 to receive… |
+| spam | FreeMsg Hey there darling it's been 3 week's now and no word back! I'd like some fun you up for… |
+| spam | WINNER!! As a valued network customer you have been selected to receivea £900 prize reward! To… |
+| spam | Had your mobile 11 months or more? U R entitled to Update to the latest colour mobiles with cam… |
+
+**Data preparation summary:**
+
+| Item | Value |
+|---|---|
+| Messages loaded | 5,574 (ham 4,827, spam 747) |
+| After removing 403 exact duplicates | 5,171 (ham 4,518, spam 653) |
+| Labels | ham = 0, spam = 1 |
+| Vocabulary size | 7,745 tokens (including 0 = padding and 1 = `[UNK]`), built from the training set |
+| Maximum sequence length | 50 tokens (99.1% of messages fit without truncation; longest message 171 tokens) |
+| Training set | X_train (3619, 50), y_train (3619,): 3,162 ham, 457 spam |
+| Validation set | X_val (776, 50), y_val (776,): 678 ham, 98 spam |
+| Test set | X_test (776, 50), y_test (776,): 678 ham, 98 spam |
+
+### A.4 Model summaries
+
+As printed by Keras' `model.summary()` in the notebook.
+
+**LSTM** (528,769 parameters, all trainable):
+
+| Layer (type) | Output shape | Parameters |
+|---|---|---|
+| embedding (Embedding, `mask_zero=True`) | (None, 50, 64) | 495,680 |
+| lstm (LSTM, 64 units) | (None, 64) | 33,024 |
+| dropout (Dropout, 0.5) | (None, 64) | 0 |
+| dense (Dense, sigmoid) | (None, 1) | 65 |
+| **Total** | | **528,769** |
+
+**Transformer** (520,961 parameters, all trainable):
+
+| Layer (type) | Output shape | Parameters |
+|---|---|---|
+| input_layer (InputLayer) | (None, 50) | 0 |
+| padding_mask (PaddingMask) | (None, 50) | 0 |
+| token_embedding (Embedding) | (None, 50, 64) | 495,680 |
+| positional_encoding (PositionalEncoding) | (None, 50, 64) | 0 |
+| encoder_block (TransformerEncoderBlock: 2-head attention, feed-forward, 2 layer norms) | (None, 50, 64) | 25,216 |
+| masked_avg_pool (MaskedAveragePooling) | (None, 64) | 0 |
+| dropout (Dropout, 0.3) | (None, 64) | 0 |
+| dense (Dense, sigmoid) | (None, 1) | 65 |
+| **Total** | | **520,961** |
+
+### A.5 Training and validation accuracy and loss, per epoch
+
+**LSTM** (lowest validation loss at epoch 3, shown in bold in the table):
+
+![LSTM curves](outputs/lstm_curves.png)
+
+| Epoch | Training accuracy | Training loss | Validation accuracy | Validation loss |
+|---|---|---|---|---|
+| 1 | 92.76% | 0.2819 | 97.16% | 0.0995 |
+| 2 | 99.09% | 0.0448 | 96.26% | 0.1210 |
+| 3 | 99.56% | 0.0219 | 97.81% | **0.0792** |
+| 4 | 99.83% | 0.0116 | 94.46% | 0.1689 |
+| 5 | 99.83% | 0.0076 | 94.97% | 0.1525 |
+| 6 | 99.92% | 0.0037 | 93.69% | 0.2014 |
+| 7 | 99.92% | 0.0045 | 96.65% | 0.1085 |
+| 8 | 100.00% | 0.0013 | 97.16% | 0.1092 |
+| 9 | 100.00% | 0.0008 | 97.04% | 0.1162 |
+| 10 | 100.00% | 0.0005 | 97.29% | 0.1216 |
+
+**Transformer** (lowest validation loss at epoch 5, shown in bold in the table):
+
+![Transformer curves](outputs/transformer_curves.png)
+
+| Epoch | Training accuracy | Training loss | Validation accuracy | Validation loss |
+|---|---|---|---|---|
+| 1 | 88.70% | 0.2857 | 95.75% | 0.1468 |
+| 2 | 97.24% | 0.0833 | 97.29% | 0.0802 |
+| 3 | 99.06% | 0.0316 | 98.32% | 0.0671 |
+| 4 | 99.39% | 0.0228 | 98.45% | 0.0590 |
+| 5 | 99.70% | 0.0122 | 97.94% | **0.0565** |
+| 6 | 99.94% | 0.0031 | 97.55% | 0.0752 |
+| 7 | 99.92% | 0.0034 | 98.45% | 0.0630 |
+| 8 | 100.00% | 0.0005 | 98.45% | 0.0721 |
+| 9 | 100.00% | 0.0003 | 98.45% | 0.0767 |
+| 10 | 100.00% | 0.0002 | 98.45% | 0.0811 |

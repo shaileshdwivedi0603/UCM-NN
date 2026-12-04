@@ -29,7 +29,7 @@ git clone https://github.com/shaileshdwivedi0603/UCM-NN.git
 cd UCM-NN/Project-CNN-RNN
 ```
 
-> **Windows: use a short folder path**, such as `C:\NN\CNN_RNN_Project`. TensorFlow installs some files with very long names, and if the whole path goes over Windows' 260-character limit, `pip install` fails with *"The filename or extension is too long"*. Unzipping deep inside another folder can cause this. (I hit this myself while testing.)
+> **Windows: the project folder path must be 71 characters or shorter**, for example `C:\NN\CNN_RNN_Project` (21 characters). TensorFlow installs a file whose path inside the project is 188 characters long, and Windows normally limits a full path to 260. With a longer folder path, `pip install` fails with *"The filename or extension is too long"* or *"No such file or directory"*. Unzipping into a subfolder of Downloads is usually too long. (I hit this myself while testing.)
 
 The folder contains:
 
@@ -166,7 +166,7 @@ The CNN and LSTM results came within about a quarter of a percentage point of th
 
 | Problem | Fix |
 |---|---|
-| `pip install` fails with *"The filename or extension is too long"* (Windows) | Move the project to a short path such as `C:\NN\CNN_RNN_Project`, delete `.venv`, and repeat section 3. Alternatively, enable long paths in Windows. |
+| `pip install` fails with *"The filename or extension is too long"* or *"No such file or directory"* (Windows) | The folder path is too long (see section 2). Move the project to a short path such as `C:\NN\CNN_RNN_Project`, delete `.venv`, and repeat section 3. Alternatively, enable long paths in Windows. |
 | `.venv\Scripts\activate` fails with *"running scripts is disabled on this system"* (PowerShell) | Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once, then activate again. Or use Command Prompt instead of PowerShell. |
 | `No matching distribution found for tensorflow==2.21.0` | Your Python version isn't supported by this TensorFlow release. Install Python 3.12 and create the virtual environment with it (on Windows: `py -3.12 -m venv .venv`). |
 | The dataset download fails (for example an SSL or proxy error) | Check the internet connection and try again. On a network that blocks the download, copy `fashion-mnist/`, `imdb.npz` and `imdb_word_index.json` from another computer's `~/.keras/datasets` folder. |
